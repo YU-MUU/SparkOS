@@ -1,0 +1,13 @@
+# build output
+build/
+
+# generated images
+*.img
+*.img.zip
+
+# editor / OS
+.DS_Store
+*.swp
+
+# python (tools only)
+__pycache__/
