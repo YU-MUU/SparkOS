@@ -1,0 +1,30 @@
+# SparkOS on Raspberry Pi 3 Model B
+# Place on the FAT32 boot partition together with kernel8.img and the
+# Raspberry Pi firmware files (bootcode.bin, start.elf, fixup.dat).
+#
+# 未经真机验证；首次上电按 docs/PORTING.md 的最小验证路径操作。
+
+arm_64bit=1
+kernel=kernel8.img
+
+# PL011 时钟必须显式固定为 48 MHz。board.inc 的 IBRD=26 / FBRD=3 按 48 MHz 算；
+# 时钟不对就是乱码。
+init_uart_clock=48000000
+enable_uart=1
+
+# 把 PL011 从蓝牙手里拿回来（GPIO14/15 ALT0）。overlays/disable-bt.dtbo
+# 必须一起放到 boot 分区，见 tools/prepare_sdcard.sh。
+dtoverlay=disable-bt
+
+# gpu_mem 决定 ARM 可用内存上界：
+#   64 MiB → BOARD_RAM_TOP = 0x3C000000（kernel/board/rpi3/board.inc）
+# 改这里就必须同步改 board.inc，否则分配器会越界。
+gpu_mem=64
+
+# SparkOS selects GPIO14/15 ALT0 (PL011) itself, so the Bluetooth overlay is
+# not required. If you prefer to free PL011 from Bluetooth in firmware, add:
+#   dtoverlay=disable-bt
+# and copy overlays/disable-bt.dtbo from the Raspberry Pi firmware package.
+
+# The kernel assumes the 48 MHz UART clock selected by enable_uart=1.
+# Serial: 115200 8N1, no flow control, GPIO14 = TXD, GPIO15 = RXD.
