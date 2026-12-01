@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+
+      - name: install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu \
+            qemu-system-arm make
+
+      - name: build virt
+        run: make BOARD=virt all
+
+      - name: build rpi3
+        run: make BOARD=rpi3 all
+
+      - name: boot tests
+        run: make test
+
+      - name: purity gate
+        run: bash tests/check_pure.sh
