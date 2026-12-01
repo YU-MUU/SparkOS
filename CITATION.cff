@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "SparkOS: A Bare-Metal AArch64 Unikernel with Byte-Exact Judgment"
+abstract: >-
+  A unikernel written entirely in AArch64 assembly: no C runtime, no libc,
+  no POSIX, no system-call boundary. One image, one control loop, and a
+  judgment layer whose only operation is comparing stored bytes for exact
+  equality. Raw data live in static arenas; a match adds an index and moves
+  nothing; a failed comparison records an affirmative gap. Two board
+  profiles (QEMU virt and Raspberry Pi 3B) build from the same sources.
+  The code has never run on physical hardware.
+authors:
+  - family-names: Gu
+    given-names: Wenkun
+    email: 3657523131@qq.com
+    affiliation: Independent Researcher
+repository-code: "https://github.com/YU-MUU/SparkOS"
+doi: "10.5281/zenodo.24723244"
+license: AGPL-3.0-or-later
+type: software
+version: "0.1.0"
+date-released: "2026-12-01"
+keywords:
+  - bare metal
+  - unikernel
+  - aarch64
+  - assembly
+  - byte-exact matching
